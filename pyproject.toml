@@ -1,0 +1,28 @@
+[project]
+name = "weather_app"
+version = "0.1.0"
+description = "weather_app using crewAI"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "crewai[tools]>=0.175.0,<1.0.0",
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0"
+]
+
+[project.scripts]
+weather_app = "weather_app.main:run"
+run_crew = "weather_app.main:run"
+train = "weather_app.main:train"
+replay = "weather_app.main:replay"
+test = "weather_app.main:test"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/weather_app"]
+
+[tool.crewai]
+type = "crew"

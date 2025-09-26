@@ -1,0 +1,55 @@
+weather_data_collection_task:
+  description: >
+    Collect comprehensive weather data for {place}, {country} using the OpenWeatherMap API.
+    Use the get_weather_data tool to fetch raw weather JSON data, then use the 
+    parse_weather_data tool to convert it into a readable format.
+    
+    Steps to follow:
+    1. Use get_weather_data tool with "{place}" as the city name
+    2. Use parse_weather_data tool to convert the JSON response into readable format
+    3. Ensure all weather parameters are captured including temperature, humidity, 
+       wind conditions, precipitation, visibility, and atmospheric pressure
+    4. Verify the data quality and completeness
+    
+    Target location: {location}
+  expected_output: >
+    Complete parsed weather information for {location} including:
+    - Location details with coordinates
+    - Current temperature (actual and feels-like)
+    - Weather conditions and description
+    - Wind speed and direction
+    - Humidity and atmospheric pressure
+    - Visibility and precipitation data
+    - Sunrise and sunset times
+    - Timestamp of last update
+  agent: weather_data_collector
+
+weather_report_generation_task:
+  description: >
+    Create a comprehensive weather report in markdown format for {location} 
+    based on the weather data collected by the weather_data_collector agent.
+    
+    Your report should include:
+    1. A clear title with "{location}" and current date
+    2. Executive summary of current conditions in {place}, {country}
+    3. Detailed weather breakdown with proper markdown formatting
+    4. Temperature analysis and comfort level assessment
+    5. Wind conditions and their implications
+    6. Precipitation and visibility information
+    7. Atmospheric conditions (pressure, humidity)
+    8. Sunrise/sunset information
+    9. Weather trend analysis if applicable
+    10. Recommendations or advisories based on conditions
+    
+    Use proper markdown syntax including headers, bullet points, tables if needed,
+    and emojis for better visual presentation.
+  expected_output: >
+    A well-structured weather report in markdown format for {location} that includes:
+    - Professional header with location and timestamp
+    - Executive summary section for {place}, {country}
+    - Detailed current conditions with proper formatting
+    - Analysis and insights about the weather
+    - Safety recommendations if needed
+    - Conclusion with key takeaways
+    The report should be saved as weather_report.md
+  agent: weather_report_generator
